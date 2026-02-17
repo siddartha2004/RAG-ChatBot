@@ -21,7 +21,7 @@ vercel
 1. Go to [Vercel Dashboard](https://vercel.com/dashboard)
 2. Select your project
 3. Go to Settings → Environment Variables
-4. Add: `VITE_ANTHROPIC_API_KEY` = `your_api_key`
+4. Add: `ANTHROPIC_API_KEY` = `your_api_key`
 5. Redeploy
 
 ## 📦 Alternative: Netlify
@@ -45,7 +45,7 @@ netlify deploy --prod
 1. Go to [Netlify Dashboard](https://app.netlify.com)
 2. Select your site
 3. Go to Site settings → Environment variables
-4. Add: `VITE_ANTHROPIC_API_KEY` = `your_api_key`
+4. Add: `ANTHROPIC_API_KEY` = `your_api_key`
 5. Redeploy
 
 ## 🔧 Before Deploying Locally
@@ -56,17 +56,11 @@ netlify deploy --prod
    ```
 
 2. **Create .env file:**
-   ```bash
-   # Copy the example
-   copy .env.example .env
-   
-   # Or on Mac/Linux:
-   cp .env.example .env
-   ```
+   Create a file named `.env` in the project root.
 
 3. **Add your API key to .env:**
    ```
-   VITE_ANTHROPIC_API_KEY=sk-ant-api03-...
+   ANTHROPIC_API_KEY=sk-ant-...
    ```
 
 4. **Test locally:**
@@ -82,8 +76,7 @@ netlify deploy --prod
 ## ⚠️ Important Notes
 
 - **Never commit your `.env` file** - it's already in `.gitignore`
-- **API keys are exposed** in client-side code (VITE_ prefix means they're bundled)
-- For production, consider using a backend proxy to hide your API key
+- **API key should never be exposed** in client-side code. This project uses a serverless route (`/api/chat`) so the key stays on the server.
 - Make sure your API key has proper rate limits and usage restrictions
 
 ## 🐛 Troubleshooting
@@ -100,5 +93,5 @@ netlify deploy --prod
 **Environment variable not working?**
 - Restart dev server after changing `.env`
 - In production, make sure env var is set in hosting platform
-- Vite requires `VITE_` prefix for client-side variables
+- This app uses `ANTHROPIC_API_KEY` on the server (Vercel/Netlify env vars), not a `VITE_` client variable
 

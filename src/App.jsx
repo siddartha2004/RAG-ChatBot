@@ -208,24 +208,18 @@ export default function RAGChatbot() {
 
       apiMessages.push({ role: "user", content: userContent });
 
-      // Get API key from environment variable
-      const apiKey = import.meta.env.VITE_ANTHROPIC_API_KEY;
-      if (!apiKey) {
-        throw new Error("API key not configured. Please set VITE_ANTHROPIC_API_KEY in your environment variables.");
-      }
-
-      const response = await fetch("https://api.anthropic.com/v1/messages", {
+      // Call our backend API route (serverless function) instead of Anthropic directly
+      const response = await fetch("/api/chat", {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
-          "x-api-key": apiKey,
-          "anthropic-version": "2023-06-01"
         },
         body: JSON.stringify({
-          model: "claude-sonnet-4-20250514",
-          max_tokens: 1000,
           system: SYSTEM_PROMPT,
-          messages: apiMessages
+          messages: apiMessages,
+          // You can override model/max_tokens here if needed
+          model: "claude-3-5-sonnet-20241022",
+          max_tokens: 1000,
         })
       });
 

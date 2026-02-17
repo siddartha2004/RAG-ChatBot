@@ -23,12 +23,9 @@ A modern React-based RAG (Retrieval-Augmented Generation) chatbot that allows yo
    ```
 
 2. **Set up environment variables:**
-   ```bash
-   cp .env.example .env
+   Create a `.env` file in the project root and add your Anthropic API key:
    ```
-   Then edit `.env` and add your Anthropic API key:
-   ```
-   VITE_ANTHROPIC_API_KEY=your_actual_api_key_here
+   ANTHROPIC_API_KEY=your_actual_api_key_here
    ```
 
 3. **Start the development server:**
@@ -63,13 +60,13 @@ The production build will be in the `dist/` directory.
 
 3. **Set environment variable in Vercel dashboard:**
    - Go to your project settings
-   - Add `VITE_ANTHROPIC_API_KEY` with your API key
+   - Add `ANTHROPIC_API_KEY` with your API key
    - Redeploy
 
 **Or use the Vercel web interface:**
 - Push your code to GitHub
 - Import the repository in [Vercel](https://vercel.com)
-- Add `VITE_ANTHROPIC_API_KEY` in project settings
+- Add `ANTHROPIC_API_KEY` in project settings
 - Deploy!
 
 ### Option 2: Deploy to Netlify
@@ -86,13 +83,13 @@ The production build will be in the `dist/` directory.
 
 3. **Set environment variable in Netlify dashboard:**
    - Go to Site settings → Environment variables
-   - Add `VITE_ANTHROPIC_API_KEY` with your API key
+   - Add `ANTHROPIC_API_KEY` with your API key
    - Redeploy
 
 **Or use the Netlify web interface:**
 - Push your code to GitHub
 - Import the repository in [Netlify](https://netlify.com)
-- Add `VITE_ANTHROPIC_API_KEY` in site settings
+- Add `ANTHROPIC_API_KEY` in site settings
 - Deploy!
 
 ### Option 3: Deploy to GitHub Pages
@@ -128,7 +125,7 @@ The production build will be in the `dist/` directory.
 
 ## Important Security Note
 
-⚠️ **API Key Security**: The `VITE_ANTHROPIC_API_KEY` is exposed in the client-side bundle. For production applications, consider:
+⚠️ **API Key Security**: Never expose your Anthropic API key in client-side code. This project uses a serverless API route (`/api/chat`) so the key stays on the server. For production applications, consider:
 
 - Using a backend proxy/API route to hide your API key
 - Implementing rate limiting
@@ -160,7 +157,7 @@ The production build will be in the `dist/` directory.
 
 ## Troubleshooting
 
-- **API Key Error**: Make sure `VITE_ANTHROPIC_API_KEY` is set correctly
+- **API Key Error**: Make sure `ANTHROPIC_API_KEY` is set correctly (in Vercel/Netlify env vars)
 - **Build Fails**: Ensure Node.js 18+ is installed
 - **CORS Issues**: The Anthropic API should work from browsers, but check your API key permissions
 
